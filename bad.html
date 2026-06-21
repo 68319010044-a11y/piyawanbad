@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มายด์คอร์ท - จองสนามแบดมินตัน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            /* พื้นหลังปรับตามอุปกรณ์ - ตั้งค่าให้คงที่และพอดีจอ */
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('แบด.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(128, 128, 128, 0.9);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 35px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .page {
+            display: none; 
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 15px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 25px;
+            padding: 20px;
+            color: #000;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero-text { text-align: right; margin-bottom: 20px; }
+        h1 { font-size: 2.2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); color: white; line-height: 1.2; }
+        .highlight-text { color: #ff4d4d; font-size: 2.6rem; }
+        
+        ul { list-style: none; }
+        li.item-list { margin-bottom: 10px; font-size: 0.95rem; display: flex; align-items: flex-start; }
+        li.item-list::before { content: "•"; font-weight: bold; margin-right: 10px; }
+
+        .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        input[type="date"], input[type="time"] {
+            width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; margin: 5px 0 15px;
+        }
+
+        .btn-group { display: flex; justify-content: space-around; margin-top: 15px; }
+        .btn { padding: 10px 30px; border-radius: 20px; border: none; cursor: pointer; font-size: 1rem; font-weight: bold; transition: 0.3s; }
+        .btn-cancel, .btn-next { background: #eee; color: #333; }
+        .btn:hover { background: #ddd; transform: scale(1.05); }
+
+        footer {
+            max-width: 500px;
+            width: 90%;
+            margin: 0 auto 30px auto;
+            font-size: 0.8rem;
+            text-align: center;
+            color: #000;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            padding: 15px;
+            border-radius: 20px;
+            line-height: 1.5;
+        }
+
+        .img-content { width: 100%; border-radius: 10px; margin-top: 15px; display: block; }
+
+        @media (max-width: 480px) {
+            .nav-links { gap: 8px; }
+            .nav-links li a { font-size: 12px; }
+            h1 { font-size: 1.8rem; }
+            .highlight-text { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <img src="https://cdn.pixabay.com/photo/2019/04/24/13/31/shuttlecock-4152150_640.png" class="logo-img">
+        <span>มายด์คอร์ท</span>
+    </div>
+    <ul class="nav-links">
+        <li><a onclick="openPage('home')" id="link-home" class="active">หน้าแรก</a></li>
+        <li><a onclick="openPage('booking')" id="link-booking">จองสนาม</a></li>
+        <li><a onclick="openPage('contact')" id="link-contact">ข้อมูลติดต่อ</a></li>
+        <li><a onclick="openPage('promo')" id="link-promo">โปรโมชั่น</a></li>
+    </ul>
+</nav>
+
+<main>
+    <div id="home" class="page active">
+        <div class="hero-text">
+            <h1>จองง่าย</h1>
+            <h1 style="margin-right: 30px;">ตบแรง</h1>
+            <h1 class="highlight-text">แซงทุกคอร์ท</h1>
+        </div>
+        <div class="content-box">
+            <ul>
+                <li class="item-list"><strong>พื้นสนาม:</strong> พื้นยาง PB มาตรฐานสากล ลดแรงกระแทก</li>
+                <li class="item-list"><strong>แสงสว่าง:</strong> ไฟ LED ถนอมสายตา ไม่แยงตา</li>
+                <li class="item-list"><strong>สิ่งอำนวยความสะดวก:</strong> ห้องน้ำสะอาด, ฝักบัว, ที่จอดรถ, ร้านค้า</li>
+            </ul>
+        </div>
+        <img src="แบด.png" class="img-content" alt="นักกีฬา" onerror="this.style.display='none'">
+    </div>
+
+    <div id="booking" class="page">
+        <div class="content-box">
+            <h3 style="margin-bottom: 15px; border-bottom: 1px solid #333;">เลือกสนามและเวลา</h3>
+            <div class="booking-grid">
+                <div class="court-list">
+                    <p><strong>เลือกสนาม</strong></p>
+                    <label><input type="radio" name="court"> สนามที่ 1</label><br>
+                    <label><input type="radio" name="court"> สนามที่ 2</label><br>
+                    <label><input type="radio" name="court"> สนามที่ 3</label><br>
+                    <label><input type="radio" name="court"> สนามที่ 4</label><br>
+                    <label><input type="radio" name="court"> สนามที่ 5</label>
+                </div>
+                <div>
+                    <p><strong>ระบุวันที่</strong></p>
+                    <input type="date">
+                    <p><strong>ระบุเวลา</strong></p>
+                    <input type="time">
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-cancel">ยกเลิก</button>
+                <button class="btn btn-next">ถัดไป</button>
+            </div>
+        </div>
+        <img src="แบด1.png" class="img-content" alt="รูปสนาม1" onerror="this.style.display='none'">
+    </div>
+
+    <div id="contact" class="page">
+        <div class="content-box" style="text-align: center;">
+            <h2 style="margin-bottom: 15px;">ข้อมูลติดต่อ</h2>
+            <div style="text-align: left; display: inline-block; font-size: 1.1rem; line-height: 2;">
+                <p><strong>F:</strong> มายด์คอร์ท</p>
+                <p><strong>L:</strong> Badminton with mind</p>
+                <p><strong>IG:</strong> mind_badminton</p>
+                <p><strong>X:</strong> มายด์คอร์ท</p>
+                <p><strong>Tel:</strong> 094684xxxx</p>
+            </div>
+        </div>
+        <img src="แบด2.png" class="img-content" alt="รูปสนาม2" onerror="this.style.display='none'">
+    </div>
+
+    <div id="promo" class="page">
+        <div class="content-box">
+            <h2 style="text-align: center; margin-bottom: 15px;">โปรโมชั่น</h2>
+            <ul>
+                <li class="item-list"><strong>ยิ่งตียิ่งลด:</strong> ชม.ที่ 2 ลด 10%, ชม.ถัดไปลด 20%</li>
+                <li class="item-list"><strong>วันเกิดเล่นฟรี:</strong> เจ้าของวันเกิดเล่นฟรี 1 ชม.</li>
+                <li class="item-list"><strong>Set ตีพร้อมดื่ม:</strong> จอง 2 ชม. ฟรีน้ำดื่มขวดใหญ่</li>
+                <li class="item-list"><strong>แพ็กเกจ:</strong> ซื้อ 10 ชม. แถมฟรี 2 ชม.</li>
+            </ul>
+        </div>
+        <img src="แบด3.png" class="img-content" alt="รูปสนาม3" onerror="this.style.display='none'">
+    </div>
+</main>
+
+<footer>
+    คฤหาสน์ฮอกวอตส์ เลขที่ 999/999 ซอยฮอกวอตส์ ถนนฮอกวอตส์<br>
+    แขวงทุ่งฮอกวอตส์ เขตฮอกวอตส์ สกอตแลนด์ 10999
+</footer>
+
+<script>
+    function openPage(pageName) {
+        var i;
+        var x = document.getElementsByClassName("page");
+        for (i = 0; i < x.length; i++) {
+            x[i].classList.remove("active");
+        }
+        document.getElementById(pageName).classList.add("active");
+        
+        var links = document.querySelectorAll(".nav-links a");
+        links.forEach(link => link.classList.remove("active"));
+        document.getElementById("link-" + pageName).classList.add("active");
+
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
